@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drink Time｜飲料時光</title>
+<style>
+:root{--green:#245b49;--mint:#e9f4ec;--cream:#fffaf0;--orange:#e69a55;--ink:#26352e}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--cream);color:var(--ink)}
+header{background:var(--green);color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:800;letter-spacing:1px}.logo span{color:#f5c58d}
+nav a{color:white;text-decoration:none;margin-left:22px;font-size:14px}
+.hero{padding:62px 8%;background:linear-gradient(110deg,#e9f4ec,#fff2df);display:flex;align-items:center;justify-content:space-between;gap:30px}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.15;margin:0 0 16px;color:var(--green)}
+.hero p{font-size:17px;line-height:1.8;max-width:520px}.hero-bubble{width:220px;height:220px;border-radius:48% 52% 45% 55%;background:#d8a16b;display:grid;place-items:center;font-size:100px;box-shadow:inset -18px -15px #bd8254}
+.btn{border:0;border-radius:24px;background:var(--green);color:white;padding:12px 23px;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(1.12)}
+main{max-width:1120px;margin:auto;padding:42px 22px}.section-title{text-align:center;margin-bottom:28px}.section-title h2{color:var(--green);font-size:30px;margin:0 0 8px}.section-title p{color:#718078;margin:0}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:white;border-radius:18px;padding:20px;box-shadow:0 6px 22px #244b3512;border:1px solid #edf0e9}
+.drink-icon{height:130px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:65px;margin-bottom:15px}
+.card h3{margin:4px 0 6px}.desc{font-size:13px;color:#78847d;min-height:36px}.price{font-weight:800;color:var(--green);font-size:19px;margin:12px 0}
+.card button{width:100%}
+.order{margin-top:48px;background:#f0f5ef;border-radius:20px;padding:26px}
+.order h2{color:var(--green);margin-top:0}.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 6px}
+select,input{width:100%;padding:11px;border:1px solid #ccd8ce;border-radius:10px;background:white;font:inherit}
+.cart{background:white;border-radius:14px;padding:18px;min-height:180px}
+.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #edf0e9;padding:10px 0;font-size:14px}
+.cart-row button{border:0;background:#fbe9df;color:#9a4b2a;border-radius:8px;padding:5px 9px;cursor:pointer}
+.total{font-size:22px;font-weight:800;color:var(--green);text-align:right;margin-top:16px}
+footer{text-align:center;padding:25px;background:#1f4b3c;color:#eaf2eb;font-size:13px}
+.notice{color:#26714f;font-size:14px;min-height:20px;margin-top:10px}
+@media(max-width:700px){header{padding:15px 5%}nav a{margin-left:10px;font-size:12px}.hero{padding:42px 7%;flex-direction:column;text-align:center}.hero-bubble{width:150px;height:150px;font-size:70px}.order-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">Drink <span>Time</span></div><nav><a href="#menu">飲料菜單</a><a href="#order">線上點餐</a></nav></header>
+<section class="hero">
+ <div><h1>今天，喝點<br>喜歡的吧！</h1><p>用一杯好喝的飲料，替日常加一點甜。新鮮茶香、真材實料，現在就挑選你的專屬飲品。</p><a href="#menu"><button class="btn">開始選購</button></a></div>
+ <div class="hero-bubble" aria-label="珍珠奶茶插圖">🧋</div>
+</section>
+<main>
+<section id="menu"><div class="section-title"><h2>人氣飲品</h2><p>嚴選茶葉，每一口都是好心情</p></div><div class="menu" id="menuList"></div></section>
+<section class="order" id="order"><h2>🛒 線上點餐</h2><div class="order-grid">
+<div><label for="drink">選擇飲品</label><select id="drink"></select>
+<label for="size">杯型</label><select id="size"><option value="0">中杯</option><option value="10">大杯（+$10）</option></select>
+<label for="sugar">甜度</label><select id="sugar"><option>正常糖</option><option>少糖</option><option>半糖</option><option>微糖</option><option>無糖</option></select>
+<label for="ice">冰塊</label><select id="ice"><option>正常冰</option><option>少冰</option><option>微冰</option><option>去冰</option><option>常溫</option><option>熱飲</option></select>
+<label for="qty">數量</label><input id="qty" type="number" min="1" max="20" value="1">
+<br><br><button class="btn" id="add">加入購物車</button><div class="notice" id="notice" aria-live="polite"></div></div>
+<div class="cart"><h3>你的購物車</h3><div id="cartItems">目前尚未選購商品。</div><div class="total" id="total">總計：$0</div><button class="btn" id="checkout" style="width:100%;margin-top:12px">確認訂單</button></div>
+</div></section>
+</main>
+<footer>Drink Time 飲料時光｜本網站為課堂展示用的虛擬點餐網站</footer>
+<script>
+const products=[
+{name:"珍珠奶茶",price:55,icon:"🧋",desc:"經典奶茶搭配Q彈珍珠"},
+{name:"四季春青茶",price:35,icon:"🍵",desc:"清爽茶香，回甘順口"},
+{name:"多多綠茶",price:50,icon:"🥤",desc:"綠茶融合乳酸風味"},
+{name:"百香雙響炮",price:60,icon:"🍹",desc:"百香果香氣與豐富口感"}
+];
+let cart=[];
+const menuList=document.querySelector("#menuList"), drink=document.querySelector("#drink");
+products.forEach((p,i)=>{
+ menuList.insertAdjacentHTML("beforeend",`<article class="card"><div class="drink-icon">${p.icon}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">$${p.price}</div><button class="btn" onclick="chooseDrink(${i})">選擇這杯</button></article>`);
+ drink.add(new Option(`${p.name} — $${p.price}`,i));
+});
+function chooseDrink(i){drink.value=i;document.querySelector("#order").scrollIntoView({behavior:"smooth"});}
+function renderCart(){
+ const el=document.querySelector("#cartItems");
+ if(!cart.length){el.textContent="目前尚未選購商品。";}
+ else el.innerHTML=cart.map((x,i)=>`<div class="cart-row"><span>${x.name}（${x.size}、${x.sugar}、${x.ice}）× ${x.qty}</span><span>$${x.subtotal} <button onclick="removeItem(${i})">刪除</button></span></div>`).join("");
+ document.querySelector("#total").textContent=`總計：$${cart.reduce((s,x)=>s+x.subtotal,0)}`;
+}
+function removeItem(i){cart.splice(i,1);renderCart();}
+document.querySelector("#add").addEventListener("click",()=>{
+ const p=products[Number(drink.value)],qty=Number(document.querySelector("#qty").value);
+ if(!Number.isInteger(qty)||qty<1||qty>20){document.querySelector("#notice").textContent="請輸入 1 到 20 杯的整數數量。";return;}
+ const size=Number(document.querySelector("#size").value),sizeName=size?"大杯":"中杯";
+ cart.push({name:p.name,size:sizeName,sugar:document.querySelector("#sugar").value,ice:document.querySelector("#ice").value,qty,subtotal:(p.price+size)*qty});
+ document.querySelector("#notice").textContent=`已加入 ${p.name}，可以繼續選購！`;renderCart();
+});
+document.querySelector("#checkout").addEventListener("click",()=>{
+ const notice=document.querySelector("#notice");
+ if(!cart.length){notice.textContent="購物車是空的，請先選擇飲品。";return;}
+ const total=cart.reduce((s,x)=>s+x.subtotal,0);
+ alert(`訂單成立！（展示流程）\\n品項數：${cart.length}\\n總金額：$${total}`);
+ cart=[];renderCart();notice.textContent="展示訂單已完成，謝謝惠顧！";
+});
+</script>
+</body></html>
